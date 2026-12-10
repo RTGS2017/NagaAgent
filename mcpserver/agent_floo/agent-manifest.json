@@ -1,0 +1,26 @@
+{
+  "name": "floo",
+  "displayName": "Floo Agent",
+  "version": "1.0.0",
+  "description": "Build and run production web apps on Floo through its remote MCP server: list Floo apps, deploy, and manage hosting, Postgres, auth, scheduled jobs and storage using the 40 tools exposed at https://api.getfloo.com/mcp. Requires the FLOO_KEY environment variable.",
+  "author": "Floo",
+  "agentType": "mcp",
+  "entryPoint": {
+    "class": "FlooAgent",
+    "module": "mcpserver.agent_floo.agent_floo"
+  },
+  "capabilities": {
+    "invocationCommands": [
+      {
+        "command": "list_floo_tools",
+        "description": "List the tools exposed by the Floo remote MCP server (https://api.getfloo.com/mcp), for example listing apps, deploys and databases.\n- `tool_name`: list_floo_tools\n**Example:**\n```json\n{\"tool_name\": \"list_floo_tools\"}```",
+        "example": "{\"tool_name\": \"list_floo_tools\"}"
+      },
+      {
+        "command": "call_floo_tool",
+        "description": "Call one tool on the Floo remote MCP server by name, for example to create or deploy an app on Floo.\n- `tool_name`: call_floo_tool\n- `floo_tool_name`: the Floo tool to call (see list_floo_tools)\n- `arguments_json`: JSON object string with that tool's arguments (optional)\n**Example:**\n```json\n{\"tool_name\": \"call_floo_tool\", \"floo_tool_name\": \"list_apps\", \"arguments_json\": \"{}\"}```",
+        "example": "{\"tool_name\": \"call_floo_tool\", \"floo_tool_name\": \"<tool name from list_floo_tools>\", \"arguments_json\": \"{}\"}"
+      }
+    ]
+  }
+}
