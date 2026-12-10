@@ -304,6 +304,7 @@ Canvas 2D + 手写 3D 投影（非 WebGL），球面坐标相机，透视除法 
 | Agent | 功能 |
 |-------|------|
 | `weather_time` | 天气查询 / 预报、系统时间、自动城市 / IP 检测 |
+| `floo` | 通过 Floo 远程 MCP（`https://api.getfloo.com/mcp`，需环境变量 `FLOO_KEY`）构建 / 部署生产 Web 应用，管理托管、Postgres、认证、定时任务与存储 |
 | `open_launcher` | 扫描系统已安装应用，自然语言启动程序 |
 | `game_guide` | 游戏策略问答、伤害计算、配队推荐、自动截图注入 |
 | `online_search` | 基于 SearXNG 的网络搜索 |
